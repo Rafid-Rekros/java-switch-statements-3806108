@@ -1,0 +1,70 @@
+=== SwiftBot Movement Controller - User Instructions ===
+
+OVERVIEW:
+This program controls a SwiftBot robot by converting decimal numbers to binary, 
+hexadecimal, and octal formats, then using these conversions to determine movement 
+patterns, speed, and underlight behavior.
+
+COMPILATION & EXECUTION:
+1. Compile: javac -d target/classes src/main/java/com/linkedin/*.java
+2. Run: java -cp target/classes com.linkedin.Main
+
+PROGRAM FLOW:
+1. Press 'A' button to start
+2. Scan QR code with format: Value1-Value2
+3. View conversion results and watch movement simulation
+4. Press 'Y' to scan another QR code or 'X' to quit
+
+INPUT FORMAT:
+- QR Code format: [Decimal]-[Color]
+- Decimal: Integer from 1 to 100
+- Color: Red, Green, Blue, or White (case-insensitive)
+- Example: "100-Red" or "15-white"
+
+CONVERSION LOGIC:
+- Custom algorithms convert decimal to binary, hexadecimal, and octal
+- No built-in Java conversion methods are used
+
+MOVEMENT RULES:
+1. Speed: Determined by octal value
+   - If octal < 30: speed = octal + 25 (max 100)
+   - If octal >= 30: speed = octal (max 100)
+
+2. Movement Pattern: Based on binary (read right to left)
+   - '1' bit: Move forward for 2 seconds
+   - '0' bit: Turn 90° clockwise
+
+3. Underlight Blinking: Based on hexadecimal
+   - Contains letters (A-F): Blink twice before and after movement
+   - Only digits (0-9): Blink once before and after movement
+
+EXAMPLES:
+
+Example 1: "100-Red"
+- Decimal: 100
+- Binary: 1100100 (read right to left: 0,0,1,0,0,1,1)
+- Hexadecimal: 64 (no letters → blink once)
+- Octal: 144 (speed = 100)
+- Movement: Turn, Turn, Forward, Turn, Turn, Forward, Forward
+
+Example 2: "15-White"
+- Decimal: 15
+- Binary: 1111 (read right to left: 1,1,1,1)
+- Hexadecimal: F (contains letter → blink twice)
+- Octal: 17 (speed = 17 + 25 = 42)
+- Movement: Forward, Forward, Forward, Forward
+
+ERROR HANDLING:
+- Invalid decimal range (not 1-100)
+- Invalid color (not Red/Green/Blue/White)
+- Invalid format (missing hyphen or wrong structure)
+- Empty input
+
+OUTPUT:
+- Console displays all movements and conversions
+- Log file "swiftbot_log.txt" contains all processed inputs
+- File location displayed when program exits
+
+TESTING:
+Run the included test script: ./test_swiftbot.sh
+This tests both examples and error handling scenarios.
