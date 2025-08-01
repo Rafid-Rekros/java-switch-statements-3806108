@@ -1,0 +1,4 @@
+Input: 100-RED | Binary: 1100100 | Hex: 64 | Octal: 144 | Timestamp: Fri Aug 01 16:20:25 UTC 2025
+Input: 15-WHITE | Binary: 1111 | Hex: F | Octal: 17 | Timestamp: Fri Aug 01 16:20:35 UTC 2025
+Input: 50-BLUE | Binary: 110010 | Hex: 32 | Octal: 62 | Timestamp: Fri Aug 01 16:20:46 UTC 2025
+Input: 15-WHITE | Binary: 1111 | Hex: F | Octal: 17 | Timestamp: Fri Aug 01 16:21:38 UTC 2025
